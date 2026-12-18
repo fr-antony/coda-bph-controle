@@ -2,8 +2,24 @@
 
 require_once 'inc/page.inc.php';
 
-$page = new HTMLPage('Le jeu des allumettes');
+const ALLUMETTES = 21;
 
-// À vous de jouer : le jeu se construit ici.
+function affichageAllumette(): string {
+    $affichage = '';
+    for ($i = 1; $i <= ALLUMETTES; $i++) {
+        $affichage .= " | A-$i | ";
+    }
+    return $affichage;
+}
 
-echo $page->render();
+$affichageAllumette = affichageAllumette();
+
+$page = <<<HTML
+<div>
+    $affichageAllumette
+</div>
+HTML;
+
+echo (new HTMLPage("Le jeu des allumettes"))
+    ->addContent($page)
+    ->render();
